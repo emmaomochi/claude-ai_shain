@@ -77,3 +77,30 @@
 出典：
 - [予言の自己成就と引き寄せ（note）](https://note.com/merry_cougar9324/n/n29fa365ed66b)
 - [引き寄せの法則の科学的根拠と注意点（theories）](https://theories.co.jp/terms-law-of-attraction/)
+
+## 6. 第3版で追加した調査
+
+### ついていきたくなる心理
+- 30代女性がインフルエンサーをフォローする理由は「本人のファン」が最多の22%（2018年、サイバー・バズ）：[Web担当者Forum](https://webtan.impress.co.jp/n/2018/01/22/28081)
+- 発信者の信憑性と見る側の「羨み」が、パラソーシャルな関係を通して製品態度や推奨意向にプラスに働く（120サンプル）：[マーケティングジャーナル（J-STAGE）](https://www.jstage.jst.go.jp/article/marketing/45/3/45_2025.032/_html/-char/ja)
+- 完璧すぎる見た目は共感につながりにくい：[ナゾロジー](https://nazology.kusuguru.co.jp/archives/183889/3)
+- 購入の決め手は「紹介がわかりやすく納得できた」が最多（2021年）：[ECのミカタ](https://ecnomikata.com/ecnews/31843/)
+
+### 仕事とAI
+- 働く男女500人のうち65.8%が「AIに仕事を奪われる不安がある」（2026年5月、エムフロ）：[デイリー](https://www.daily.co.jp/society/life/2026/08/19/0020723431.shtml)
+- 電通総研の調査では23.2%。調査によって大きく違う：[Forbes Japan](https://forbesjapan.com/articles/detail/97268)
+- 令和8年版情報通信白書：日本は低めだが、前年よりリスク意識は高まっている：[総務省](https://www.soumu.go.jp/johotsusintokei/whitepaper/ja/r08/html/nd111430.html)
+
+### 恋愛・結婚
+- 結婚希望は7割超、相手がいない人の73.8%は行動していない（2026年7月、広島県）：[広島県](https://www.pref.hiroshima.lg.jp/soshiki/248/kekkonhonnecyousa.html)
+- 20〜30代未婚女性の6割が結婚・出産に焦り（208人）：[神戸新聞](https://www.kobe-np.co.jp/rentoku/omoshiro/202607/0020650459.shtml)
+
+### お金・健康・将来
+- 2026年の不安は物価高と健康が2大テーマ（1,245人）：[コマースピック](https://www.commercepick.com/archives/82323)
+- 悩みの最多は将来への不安、深刻さではお金が一番：[DIME](https://dime.jp/genre/2079964/)
+- お金の悩みは生活費から教育費、老後資金へ形を変えて続く：[All About](https://allabout.co.jp/gm/gc/516114/)
+
+### 音声配信
+- stand.fmの収益化手段（収益化プログラム、ギフト、メンバーシップ、コンテンツ販売）：[解説記事](https://atsoho.com/blog/standfm-revenue)
+- Voicy：続けて聴くほど購買意欲が上がる調査（2026年）：[PR TIMES](https://prtimes.jp/main/html/rd/p/000000435.000021111.html)
+- Voicyのライブ配信に「差し入れ」機能（2026年7月）：[PR TIMES](https://prtimes.jp/main/html/rd/p/000000433.000021111.html)
