@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>きりかえ診断</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 夜のスナックのカウンター。ママがやわらかく、でも言い切ってくれる
+   IDEA: カウンター越しに1問ずつ聞かれて、最後にママから一杯（処方箋）が出てくる
+   PICTURE: ランプの灯りの下のカウンターと、グラス1つ
+   COLOUR and TYPE: 深いワインレッドの店内、ランプの琥珀でなく桃色の灯り、白い文字。Zen Maru Gothic
+   LAYOUT: スマホ1列。上に絵、下に質問とボタン。結果は1枚のカードのように縦に読む */
+:root{color-scheme:light dark;--bg:light-dark(#fbf3f1,#2a1020);--card:light-dark(#ffffff,#3a1830);--ink:light-dark(#2a1020,#fbefe9);--sub:light-dark(#6e4a5c,#d9b9c4);--acc:#e2607e;--acc2:light-dark(#7a2448,#f3a6b8);--line:light-dark(#ecd6dc,#55304a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:clamp(20px,5vw,40px) 18px 48px}
+h1{font-size:clamp(32px,9vw,44px);line-height:1.15;margin:8px 0 6px;font-weight:900;text-wrap:balance}
+h2{font-size:24px;line-height:1.35;margin:0 0 8px;font-weight:900;text-wrap:balance}
+p{margin:0 0 12px}
+.lead{color:var(--sub)}
+.scene{width:100%;aspect-ratio:16/10;display:block;border-radius:20px;background:#2a1020}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:inherit;font-weight:700;font-size:17px;padding:12px 20px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.meta{font-size:13px;color:var(--sub);margin-top:10px;text-align:center}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 18px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qno{font-size:14px;color:var(--sub);font-weight:700}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{min-height:52px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;font:inherit;font-size:16px;padding:12px 16px;text-align:left;cursor:pointer}
+.opt:active{border-color:var(--acc)}
+.back{background:none;border:0;color:var(--sub);font:inherit;font-size:14px;padding:12px 0;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;margin-top:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--acc2);margin-bottom:4px}
+.say{font-size:19px;font-weight:700;line-height:1.6}
+.todo{border-left:4px solid var(--acc);padding-left:14px;font-weight:700}
+.links{display:grid;gap:10px;margin-top:18px}
+.foot{font-size:13px;color:var(--sub);margin-top:28px;line-height:1.7}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<section id="top">
+  <svg class="scene" viewBox="0 0 320 200" role="img" aria-label="ランプに照らされたスナックのカウンターとグラス">
+    <defs>
+      <radialGradient id="lamp" cx="50%" cy="20%" r="70%"><stop offset="0" stop-color="#f7b3c2" stop-opacity=".55"/><stop offset="1" stop-color="#2a1020" stop-opacity="0"/></radialGradient>
+      <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b2a45"/><stop offset="1" stop-color="#3b1426"/></linearGradient>
+      <linearGradient id="drink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd1dc"/><stop offset="1" stop-color="#e2607e"/></linearGradient>
+    </defs>
+    <rect width="320" height="200" fill="#2a1020"/>
+    <rect width="320" height="200" fill="url(#lamp)"/>
+    <line x1="160" y1="0" x2="160" y2="34" stroke="#55304a" stroke-width="2"/>
+    <path d="M136 34h48l-8 18h-32z" fill="#e2607e"/><ellipse cx="160" cy="54" rx="16" ry="3" fill="#ffe3ea" opacity=".8"/>
+    <g fill="#55304a" opacity=".7"><rect x="34" y="62" width="10" height="44" rx="3"/><rect x="50" y="70" width="10" height="36" rx="3"/><rect x="262" y="66" width="10" height="40" rx="3"/><rect x="278" y="74" width="10" height="32" rx="3"/></g>
+    <rect x="16" y="106" width="288" height="6" rx="3" fill="#55304a"/>
+    <rect x="0" y="138" width="320" height="62" fill="url(#wood)"/>
+    <rect x="0" y="134" width="320" height="8" fill="#8a3a5c"/>
+    <ellipse cx="160" cy="136" rx="34" ry="5" fill="#000" opacity=".25"/>
+    <path d="M140 92h40l-4 42h-32z" fill="#ffffff" opacity=".18" stroke="#ffe3ea" stroke-opacity=".6"/>
+    <path d="M143 104h34l-3 28h-28z" fill="url(#drink)"/>
+    <rect x="146" y="98" width="11" height="9" rx="2" fill="#fff" opacity=".7" transform="rotate(-12 151 102)"/>
+    <path d="M178 96l14-20" stroke="#ffe3ea" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <h1>きりかえ診断</h1>
+  <p class="lead">いらっしゃい。10問だけ答えてくれたら、いまのあなたに合うきりかえ方を出すね。タップで答えるだけ、2分くらいで終わるよ。</p>
+  <button class="btn" id="start" type="button">はじめる</button>
+  <p class="meta">名前やメールアドレスは聞きません。答えはどこにも送られません。</p>
+</section>
+
+<section id="quiz" hidden>
+  <div class="qno" id="qno"></div>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <h2 id="qtext"></h2>
+  <div class="opts" id="opts"></div>
+  <button class="back" id="back" type="button">ひとつ前に戻る</button>
+</section>
+
+<section id="result" hidden>
+  <span class="tag">あなたのきりかえタイプ</span>
+  <h1 id="rname"></h1>
+  <div class="card"><span class="tag">ママから</span><p class="say" id="rsay"></p></div>
+  <div class="card"><span class="tag">いまのあなた</span><p id="rfear"></p><p id="rstage"></p></div>
+  <div class="card"><span class="tag">今のままで、守っているもの</span><p id="rkeep"></p></div>
+  <div class="card"><span class="tag">今週やることは1つだけ</span><p class="todo" id="rtodo"></p></div>
+  <p class="meta">この画面はスクショして、いつでも見返してね。</p>
+  <div class="links" id="links"></div>
+  <button class="btn ghost" id="again" type="button" style="margin-top:10px">もう一度やる</button>
+  <p class="foot">この診断は、心理学の考え方をもとにしたセルフチェックです。医療や診断ではありません。つらい気持ちが続いて日常が回らない時は、ひとりで抱えずに、医療機関や相談窓口を頼ってね。</p>
+</section>
+
+</main>
+<script>
+{
+/* 公開する時にここだけ書きかえる。空のままならボタンは出ない */
+const LINKS = [
+  { label: 'ママのnoteを読む', url: '' },
+  { label: 'LINEでママとつながる', url: '' }
+];
+
+const CATS = ['仕事のこと（このままでいいのか、AIでどうなるか）','恋愛や結婚のこと','家族のこと','お金のこと','自分のこと（人と比べてしまう、自信がない）'];
+const FREQ = ['よくある','ときどき','たまに','ない'];
+const KEEP = ['傷つかずにすむ','がっかりされずにすむ','「いい人」でいられる','失敗せずにすむ','今の居場所を失わずにすむ'];
+const Q = [
+  { t: '最近、夜にふと考えてしまうのはどれ？', o: CATS },
+  { t: '人にどう思われるかで、言うことや予定を変える', o: FREQ },
+  { t: '不安になると、不安の材料ばかり探してしまう', o: FREQ },
+  { t: '「あの人がこうだから」と思うことが多い', o: FREQ },
+  { t: 'うまくいかない時、自分を強く責める', o: FREQ },
+  { t: '迷った時、最後は自分の気持ちで決められる', o: FREQ },
+  { t: '人と比べても、わりとすぐ自分のペースに戻れる', o: FREQ },
+  { t: '不安になっても「じゃあ、どうしようか」と考えられる', o: FREQ },
+  { t: 'しんどかった経験が、今の自分の役に立っていると思える', o: FREQ },
+  { t: '今のままでいることで、実は守れているものがあるとしたら、どれが近い？', o: KEEP }
+];
+
+const CAT = [
+  { n: '仕事', say: 'AIにできることで勝負しなくていいのよ。あなたに頼みたい理由のほうを育てよう。',
+    fear: '本当に怖いのは、仕事がなくなることより「私がいなくても回る」とわかってしまうこと。仕事の評価が、そのまま自分の価値の支えになっているのかも。',
+    todo: ['「この人だから頼みたい」と言われたことを、3つ書き出してみて。資格やスキルじゃなくて、あなたに頼まれた理由のほう。','書き出した「頼まれる理由」を1つ選んで、今週の仕事でわざと使ってみて。','あなたの「頼まれる理由」を、仲間か後輩に1つ渡してみて。教えると、自分の軸がもっとはっきりするよ。'] },
+  { n: '恋愛', say: '選ばれるのを待つ顔より、選ぶ顔でいなさい。そのほうが、合う人にちゃんと気づけるから。',
+    fear: '本当に怖いのは、一人でいることより「選ばれなかった人」になること。パートナーがいることを、ちゃんとした人生の証明みたいに感じているのかも。',
+    todo: ['相手の条件じゃなくて、「こういう人といる時の自分が好き」を3つ書いてみて。','書いた3つに合わない誘いや連絡を、今週1つだけ断ってみて。','いまの関係の中で、自分がご機嫌でいられる時間を1つ増やしてみて。'] },
+  { n: '家族', say: '切り離すのは、見捨てることじゃないよ。長く大事にするための距離なの。',
+    fear: '本当につらいのは、どっちもちゃんとできていないという罪悪感。誰にも責められていないのに、自分で自分を責めているのかも。',
+    todo: ['「私がやらなくても、なんとか回ること」を1つだけ見つけて、今週は手放してみて。','家族のことを考えない時間を、15分だけ予定に入れてみて。それは仕事でも休みでもいいの。','しんどかった時期に、自分を助けてくれたことを言葉にして残してみて。'] },
+  { n: 'お金', say: '通帳の数字より、これまで何とかしてきた自分の記録のほうが、不安には効くのよ。',
+    fear: '本当に怖いのは、足りなくなることより「先が読めない」こと。お金が、安心と自由の代わりになっているのかも。',
+    todo: ['これまでに何とかしてきたお金のピンチを、3つ書き出してみて。','不安になってお金の情報を見る時間を、1日10分と決めてみて。','あなたが「これで安心」と思える状態を、金額じゃなく言葉で書いてみて。'] },
+  { n: '自分', say: '比べちゃうのは仕方ない。でも、どこを見るかは自分で選べるのよ。',
+    fear: '本当に怖いのは、自分だけ取り残されている感じ。「ちゃんとした人」の正解を、自分の外に探しているのかも。',
+    todo: ['SNSを見て落ち込んだら、「いま何と比べた？」を1回だけメモしてみて。','1日の終わりに「今日、自分で選んだこと」を1つ書いてみて。','人を見て出てきた「いいな」を、自分のやりたいことリストに移してみて。'] }
+];
+
+const STAGE = [
+  { n: '振り回され中', d: 'いまは、安心を外側（評価、相手、役割、お金、人の目）に預けている段階。それはふつうのことで、ダメなことじゃないよ。外側は自分では動かしきれないから、不安が消えにくいだけ。' },
+  { n: '自分で選びはじめ', d: 'いまは、自分の物差しで決められるようになってきた段階。外側が揺れても、前ほどは崩れない。ときどき引き戻されるのは、ちゃんと進んでいる証拠。' },
+  { n: '弱さも味方にできる', d: 'いまは、不安やしんどかった経験も、自分の一部として使える段階。不安が来ても「じゃあ、どうしようか」と戻ってこられる。その感じを大事にしてね。' }
+];
+
+const KEEPTXT = [
+  '動かなければ、傷つかずにすむ。それは、あなたがこれまで自分を守ってきた知恵。責めなくていいの。ただ、守りすぎると、欲しいものにも手が届かなくなるのよね。',
+  '期待されなければ、がっかりもされない。そうやって身を守ってきたんだと思う。でも、がっかりされない代わりに、あなたの良さも見てもらえなくなってない？',
+  '抱え込んでいれば「いい人」でいられる。やさしさから来ているのはわかってる。ただ、いい人でいるために自分を後回しにし続けると、いつか続かなくなるの。',
+  '決めなければ、失敗もしない。慎重なのは強みでもあるよ。でも、決めないことも一つの選択で、その分の時間はちゃんと過ぎていくのよね。',
+  '今のままなら、居場所を失わずにすむ。安心できる場所を大事にするのは自然なこと。ただ、その居場所に合わせて自分を小さくしていないかだけ、見てみて。'
+];
+
+const $ = id => document.getElementById(id);
+let a = [], i = 0;
+
+function show(id){ ['top','quiz','result'].forEach(s => $(s).hidden = s !== id); window.scrollTo(0,0); }
+
+function render(){
+  const q = Q[i];
+  $('qno').textContent = (i + 1) + ' / ' + Q.length;
+  $('prog').style.width = ((i) / Q.length * 100) + '%';
+  $('qtext').textContent = q.t;
+  $('opts').innerHTML = '';
+  q.o.forEach((label, k) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.textContent = label;
+    b.addEventListener('click', () => { a[i] = k; i++; i < Q.length ? render() : finish(); });
+    $('opts').appendChild(b);
+  });
+  $('back').hidden = i === 0;
+}
+
+function stageOf(){
+  const often = v => v === 0 || v === 1;
+  const swayed = [1,2,3,4].filter(n => often(a[n])).length;
+  if (swayed >= 3) return 0;
+  if (a[7] === 0 && a[8] === 0) return 2;
+  return 1;
+}
+
+function finish(){
+  const c = CAT[a[0]], s = stageOf();
+  $('rname').textContent = c.n + 'で' + STAGE[s].n + 'タイプ';
+  $('rsay').textContent = c.say;
+  $('rfear').textContent = c.fear;
+  $('rstage').textContent = STAGE[s].d;
+  $('rkeep').textContent = KEEPTXT[a[9]];
+  $('rtodo').textContent = c.todo[s];
+  $('links').innerHTML = '';
+  LINKS.filter(l => l.url).forEach(l => {
+    const el = document.createElement('a');
+    el.className = 'btn'; el.href = l.url; el.textContent = l.label; el.rel = 'noopener';
+    $('links').appendChild(el);
+  });
+  show('result');
+}
+
+$('start').addEventListener('click', () => { a = []; i = 0; render(); show('quiz'); });
+$('back').addEventListener('click', () => { if (i > 0) { i--; render(); } });
+$('again').addEventListener('click', () => show('top'));
+}
+</script>
+</body>
+</html>
