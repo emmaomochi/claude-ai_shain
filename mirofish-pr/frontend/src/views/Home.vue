@@ -172,6 +172,35 @@
               <span>{{ $t('home.inputParams') }}</span>
             </div>
 
+            <!-- 広報・マーケ拡張：オーディエンス選択 -->
+            <div class="console-section">
+              <div class="console-header">
+                <span class="console-label">{{ $t('home.audience.label') }}</span>
+                <span class="console-meta">{{ $t('home.audience.meta') }}</span>
+              </div>
+              <div class="audience-grid">
+                <button
+                  v-for="m in audienceModes"
+                  :key="m"
+                  type="button"
+                  class="audience-card"
+                  :class="{ active: formData.audienceMode === m }"
+                  :disabled="loading"
+                  @click="selectAudienceMode(m)"
+                >
+                  <span class="audience-title">{{ $t(`home.audience.modes.${m}.title`) }}</span>
+                  <span class="audience-desc">{{ $t(`home.audience.modes.${m}.desc`) }}</span>
+                </button>
+              </div>
+              <div v-if="formData.audienceMode !== 'general'" class="audience-size">
+                <span class="audience-size-label">{{ $t('home.audience.sizeLabel') }}</span>
+                <label v-for="sz in audienceSizes" :key="sz" class="audience-size-option">
+                  <input type="radio" :value="sz" v-model="formData.audienceSize" :disabled="loading" />
+                  {{ $t(`home.audience.sizes.${sz}`) }}
+                </label>
+              </div>
+            </div>
+
             <!-- 输入区域 -->
             <div class="console-section">
               <div class="console-header">
@@ -214,6 +243,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import HistoryDatabase from '../components/HistoryDatabase.vue'
 import LanguageSwitcher from '../components/LanguageSwitcher.vue'
 
@@ -221,8 +251,25 @@ const router = useRouter()
 
 // 表单数据
 const formData = ref({
-  simulationRequirement: ''
+  simulationRequirement: '',
+  audienceMode: 'general',
+  audienceSize: 'standard'
 })
+
+// 広報・マーケ拡張
+const audienceModes = ['pr_media', 'marketing', 'general']
+const audienceSizes = ['small', 'standard', 'large']
+const { t } = useI18n()
+
+// モードを選んだとき、要件欄が空か別モードのひな形のままなら、ひな形を入れる
+const selectAudienceMode = (mode) => {
+  const current = formData.value.simulationRequirement.trim()
+  const templates = audienceModes.map(m => t(`home.audience.modes.${m}.template`)).filter(Boolean)
+  formData.value.audienceMode = mode
+  if (current === '' || templates.includes(current)) {
+    formData.value.simulationRequirement = t(`home.audience.modes.${mode}.template`)
+  }
+}
 
 // 文件列表
 const files = ref([])
@@ -300,7 +347,10 @@ const startSimulation = () => {
   
   // 存储待上传的数据
   import('../store/pendingUpload.js').then(({ setPendingUpload }) => {
-    setPendingUpload(files.value, formData.value.simulationRequirement)
+    setPendingUpload(files.value, formData.value.simulationRequirement, {
+      audienceMode: formData.value.audienceMode,
+      audienceSize: formData.value.audienceSize
+    })
     
     // 立即跳转到Process页面（使用特殊标识表示新建项目）
     router.push({
@@ -312,6 +362,75 @@ const startSimulation = () => {
 </script>
 
 <style scoped>
+/* 広報・マーケ拡張：オーディエンス選択 */
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.audience-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 14px;
+  border: 1px solid #DDD;
+  background: #FAFAFA;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.audience-card:hover:not(:disabled) {
+  border-color: #999;
+}
+
+.audience-card.active {
+  border-color: #FF4500;
+  background: #FFF4EF;
+}
+
+.audience-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #000;
+}
+
+.audience-desc {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #555;
+}
+
+.audience-size {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: #333;
+}
+
+.audience-size-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.audience-size-option {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .audience-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* 全局变量与重置 */
 :root {
   --black: #000000;

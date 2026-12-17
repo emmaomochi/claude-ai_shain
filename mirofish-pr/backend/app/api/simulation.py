@@ -13,6 +13,7 @@ from ..config import Config
 from ..services.zep_entity_reader import ZepEntityReader
 from ..services.oasis_profile_generator import OasisProfileGenerator
 from ..services.simulation_manager import SimulationManager, SimulationStatus
+from ..services.audience_presets import normalize_mode, normalize_size, build_audience_entities
 from ..services.simulation_runner import (
     SimulationRunner,
     RunnerStatus,
@@ -497,6 +498,10 @@ def prepare_simulation():
         entity_types_list = data.get('entity_types')
         use_llm_for_profiles = data.get('use_llm_for_profiles', True)
         parallel_profile_count = data.get('parallel_profile_count', 5)
+        # 広報・マーケ拡張：リクエストで上書きできるが、通常はプロジェクト作成時の設定を使う
+        audience_mode = normalize_mode(data.get('audience_mode') or getattr(project, 'audience_mode', None))
+        audience_size = normalize_size(data.get('audience_size') or getattr(project, 'audience_size', None))
+        audience_entities = build_audience_entities(audience_mode, audience_size)
         
         # ========== 同步获取实体数量（在后台任务启动前） ==========
         # 这样前端在调用prepare后立即就能获取到预期Agent总数
@@ -510,8 +515,11 @@ def prepare_simulation():
                 enrich_with_edges=False  # 不获取边信息，加快速度
             )
             # 保存实体数量到状态（供前端立即获取）
-            state.entities_count = filtered_preview.filtered_count
-            state.entity_types = list(filtered_preview.entity_types)
+            state.entities_count = filtered_preview.filtered_count + len(audience_entities)
+            state.entity_types = sorted(
+                set(filtered_preview.entity_types)
+                | {e.get_entity_type() for e in audience_entities if e.get_entity_type()}
+            )
             logger.info(f"预期实体数量: {filtered_preview.filtered_count}, 类型: {filtered_preview.entity_types}")
         except Exception as e:
             logger.warning(f"同步获取实体数量失败（将在后台任务中重试）: {e}")
@@ -617,7 +625,9 @@ def prepare_simulation():
                     defined_entity_types=entity_types_list,
                     use_llm_for_profiles=use_llm_for_profiles,
                     progress_callback=progress_callback,
-                    parallel_profile_count=parallel_profile_count
+                    parallel_profile_count=parallel_profile_count,
+                    audience_mode=audience_mode,
+                    audience_size=audience_size,
                 )
 
                 if result_state.status == SimulationStatus.FAILED:

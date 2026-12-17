@@ -7,12 +7,16 @@ import { reactive } from 'vue'
 const state = reactive({
   files: [],
   simulationRequirement: '',
+  audienceMode: 'general',
+  audienceSize: 'standard',
   isPending: false
 })
 
-export function setPendingUpload(files, requirement) {
+export function setPendingUpload(files, requirement, audience = {}) {
   state.files = files
   state.simulationRequirement = requirement
+  state.audienceMode = audience.audienceMode || 'general'
+  state.audienceSize = audience.audienceSize || 'standard'
   state.isPending = true
 }
 
@@ -20,6 +24,8 @@ export function getPendingUpload() {
   return {
     files: state.files,
     simulationRequirement: state.simulationRequirement,
+    audienceMode: state.audienceMode,
+    audienceSize: state.audienceSize,
     isPending: state.isPending
   }
 }
@@ -27,6 +33,8 @@ export function getPendingUpload() {
 export function clearPendingUpload() {
   state.files = []
   state.simulationRequirement = ''
+  state.audienceMode = 'general'
+  state.audienceSize = 'standard'
   state.isPending = false
 }
 

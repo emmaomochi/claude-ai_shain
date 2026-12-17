@@ -14,6 +14,7 @@ from zep_cloud import NotFoundError
 from . import graph_bp
 from ..config import Config
 from ..services.ontology_generator import OntologyGenerator
+from ..services.audience_presets import normalize_mode, normalize_size, augment_requirement
 from ..services.graph_builder import BatchSubmission, GraphBuilderService
 from ..services.text_processor import TextProcessor
 from ..utils.file_parser import FileParser
@@ -298,6 +299,8 @@ def generate_ontology():
         simulation_requirement = request.form.get('simulation_requirement', '')
         project_name = request.form.get('project_name', 'Unnamed Project')
         additional_context = request.form.get('additional_context', '')
+        audience_mode = normalize_mode(request.form.get('audience_mode'))
+        audience_size = normalize_size(request.form.get('audience_size'))
         
         logger.debug(f"项目名称: {project_name}")
         logger.debug(f"模拟需求: {simulation_requirement[:100]}...")
@@ -319,6 +322,8 @@ def generate_ontology():
         # 创建项目
         project = ProjectManager.create_project(name=project_name)
         project.simulation_requirement = simulation_requirement
+        project.audience_mode = audience_mode
+        project.audience_size = audience_size
         logger.info(f"创建项目: {project.project_id}")
         
         # 保存文件并提取文本
@@ -361,7 +366,7 @@ def generate_ontology():
         generator = OntologyGenerator()
         ontology = generator.generate(
             document_texts=document_texts,
-            simulation_requirement=simulation_requirement,
+            simulation_requirement=augment_requirement(simulation_requirement, audience_mode),
             additional_context=additional_context if additional_context else None
         )
         

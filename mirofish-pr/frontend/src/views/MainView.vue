@@ -208,6 +208,8 @@ const handleNewProject = async () => {
     const formData = new FormData()
     pending.files.forEach(f => formData.append('files', f))
     formData.append('simulation_requirement', pending.simulationRequirement)
+    formData.append('audience_mode', pending.audienceMode || 'general')
+    formData.append('audience_size', pending.audienceSize || 'standard')
     
     const res = await generateOntology(formData)
     if (res.success) {

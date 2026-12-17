@@ -22,6 +22,7 @@ from ..config import Config
 from ..utils.llm_client import LLMClient
 from ..utils.logger import get_logger
 from ..utils.locale import get_language_instruction, t
+from .audience_presets import normalize_mode, get_report_guide
 from .zep_tools import (
     ZepToolsService, 
     SearchResult, 
@@ -893,7 +894,8 @@ class ReportAgent:
         simulation_id: str,
         simulation_requirement: str,
         llm_client: Optional[LLMClient] = None,
-        zep_tools: Optional[ZepToolsService] = None
+        zep_tools: Optional[ZepToolsService] = None,
+        audience_mode: Optional[str] = None,
     ):
         """
         初始化Report Agent
@@ -908,6 +910,9 @@ class ReportAgent:
         self.graph_id = graph_id
         self.simulation_id = simulation_id
         self.simulation_requirement = simulation_requirement
+        # 広報・マーケ拡張：モード別のレポート構成指示（general のときは空）
+        self.audience_mode = normalize_mode(audience_mode)
+        self.report_guide = get_report_guide(self.audience_mode)
         
         self.llm = llm_client or LLMClient()
         self.zep_tools = zep_tools or ZepToolsService()
@@ -1202,7 +1207,10 @@ class ReportAgent:
         if progress_callback:
             progress_callback("planning", 30, t('progress.generatingOutline'))
         
-        system_prompt = f"{PLAN_SYSTEM_PROMPT}\n\n{get_language_instruction()}"
+        system_prompt = PLAN_SYSTEM_PROMPT
+        if self.report_guide:
+            system_prompt = f"{system_prompt}\n\n{self.report_guide}"
+        system_prompt = f"{system_prompt}\n\n{get_language_instruction()}"
         user_prompt = PLAN_USER_PROMPT_TEMPLATE.format(
             simulation_requirement=self.simulation_requirement,
             total_nodes=context.get('graph_statistics', {}).get('total_nodes', 0),
@@ -1298,6 +1306,8 @@ class ReportAgent:
             section_title=section.title,
             tools_description=self._get_tools_description(),
         )
+        if self.report_guide:
+            system_prompt = f"{system_prompt}\n\n{self.report_guide}"
         system_prompt = f"{system_prompt}\n\n{get_language_instruction()}"
 
         # 构建用户prompt - 每个已完成章节各传入最大4000字

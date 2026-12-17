@@ -17,6 +17,7 @@ from ..utils.logger import get_logger
 from .zep_entity_reader import ZepEntityReader, FilteredEntities
 from .oasis_profile_generator import OasisProfileGenerator, OasisAgentProfile
 from .simulation_config_generator import SimulationConfigGenerator, SimulationParameters
+from .audience_presets import build_audience_entities, augment_requirement
 from ..utils.locale import t
 
 logger = get_logger('mirofish.simulation')
@@ -249,7 +250,9 @@ class SimulationManager:
         defined_entity_types: Optional[List[str]] = None,
         use_llm_for_profiles: bool = True,
         progress_callback: Optional[callable] = None,
-        parallel_profile_count: int = 3
+        parallel_profile_count: int = 3,
+        audience_mode: str = "general",
+        audience_size: str = "standard",
     ) -> SimulationState:
         """
         准备模拟环境（全程自动化）
@@ -302,6 +305,20 @@ class SimulationManager:
                 enrich_with_edges=True
             )
             
+            # 広報・マーケ拡張：資料に登場しない記者・消費者のペルソナを合成エンティティとして追加
+            audience_entities = build_audience_entities(audience_mode, audience_size)
+            if audience_entities:
+                filtered.entities.extend(audience_entities)
+                filtered.filtered_count += len(audience_entities)
+                filtered.entity_types.update(
+                    e.get_entity_type() for e in audience_entities if e.get_entity_type()
+                )
+                logger.info(
+                    f"オーディエンス・プリセット追加: mode={audience_mode}, size={audience_size}, "
+                    f"count={len(audience_entities)}"
+                )
+            simulation_requirement = augment_requirement(simulation_requirement, audience_mode)
+
             state.entities_count = filtered.filtered_count
             state.entity_types = list(filtered.entity_types)
             

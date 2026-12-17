@@ -146,6 +146,7 @@ def generate_report():
             }), 409
         
         simulation_requirement = project.simulation_requirement
+        audience_mode = getattr(project, 'audience_mode', None)
         if not simulation_requirement:
             return jsonify({
                 "success": False,
@@ -255,7 +256,8 @@ def generate_report():
                     agent = ReportAgent(
                         graph_id=graph_id,
                         simulation_id=simulation_id,
-                        simulation_requirement=simulation_requirement
+                        simulation_requirement=simulation_requirement,
+                        audience_mode=audience_mode
                     )
 
                     def progress_callback(stage, progress, message):
@@ -664,7 +666,8 @@ def chat_with_report_agent():
         agent = ReportAgent(
             graph_id=graph_id,
             simulation_id=simulation_id,
-            simulation_requirement=simulation_requirement
+            simulation_requirement=simulation_requirement,
+            audience_mode=getattr(project, 'audience_mode', None)
         )
         
         result = agent.chat(message=message, chat_history=chat_history)

@@ -48,6 +48,9 @@ class Project:
     
     # 配置
     simulation_requirement: Optional[str] = None
+    # 広報・マーケ拡張：オーディエンス・プリセット（general / pr_media / marketing）
+    audience_mode: str = "general"
+    audience_size: str = "standard"
     chunk_size: int = 500
     chunk_overlap: int = 50
     
@@ -71,6 +74,8 @@ class Project:
             "zep_batch_id": self.zep_batch_id,
             "zep_batch_operation_id": self.zep_batch_operation_id,
             "simulation_requirement": self.simulation_requirement,
+            "audience_mode": self.audience_mode,
+            "audience_size": self.audience_size,
             "chunk_size": self.chunk_size,
             "chunk_overlap": self.chunk_overlap,
             "error": self.error
@@ -98,6 +103,8 @@ class Project:
             zep_batch_id=data.get('zep_batch_id'),
             zep_batch_operation_id=data.get('zep_batch_operation_id'),
             simulation_requirement=data.get('simulation_requirement'),
+            audience_mode=data.get('audience_mode', 'general'),
+            audience_size=data.get('audience_size', 'standard'),
             chunk_size=data.get('chunk_size', 500),
             chunk_overlap=data.get('chunk_overlap', 50),
             error=data.get('error')

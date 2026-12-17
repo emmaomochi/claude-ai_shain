@@ -231,7 +231,9 @@ class OasisProfileGenerator:
     # 个人类型实体（需要生成具体人设）
     INDIVIDUAL_ENTITY_TYPES = [
         "student", "alumni", "professor", "person", "publicfigure", 
-        "expert", "faculty", "official", "journalist", "activist"
+        "expert", "faculty", "official", "journalist", "activist",
+        # 広報・マーケ拡張のプリセット用
+        "consumer", "influencer", "industryinsider"
     ]
     
     # 群体/机构类型实体（需要生成群体代表人设）

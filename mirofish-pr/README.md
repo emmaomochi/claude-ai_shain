@@ -1,203 +1,78 @@
-<div align="center">
+# MiroFish 広報・マーケティング版
 
-<img src="./static/image/MiroFish_logo_compressed.jpeg" alt="MiroFish Logo" width="75%"/>
+オープンソースの群体シミュレーションエンジン [MiroFish](https://github.com/666ghj/MiroFish) を、広報とマーケティングの事前検証に使えるよう改造したものです。
 
-<a href="https://trendshift.io/repositories/16144" target="_blank"><img src="https://trendshift.io/api/badge/repositories/16144" alt="666ghj%2FMiroFish | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+本体は、アップロードした資料に登場する人物や組織だけをエージェントにします。この版では、資料に登場しない第三者のエージェントを追加して、「世に出したとき誰がどう受け取るか」を試せるようにしました。第三者とは、記者や消費者のことです。
 
-简洁通用的群体智能引擎，预测万物
-</br>
-<em>A Simple and Universal Swarm Intelligence Engine, Predicting Anything</em>
+## できること
 
-<a href="https://www.shanda.com/" target="_blank"><img src="./static/image/shanda_logo.png" alt="666ghj%2FMiroFish | Shanda" height="40"/></a>
+起動画面で「想定するオーディエンス」を選びます。
 
-[![GitHub Stars](https://img.shields.io/github/stars/666ghj/MiroFish?style=flat-square&color=DAA520)](https://github.com/666ghj/MiroFish/stargazers)
-[![GitHub Watchers](https://img.shields.io/github/watchers/666ghj/MiroFish?style=flat-square)](https://github.com/666ghj/MiroFish/watchers)
-[![GitHub Forks](https://img.shields.io/github/forks/666ghj/MiroFish?style=flat-square)](https://github.com/666ghj/MiroFish/network)
-[![Docker](https://img.shields.io/badge/Docker-Build-2496ED?style=flat-square&logo=docker&logoColor=white)](https://hub.docker.com/)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/666ghj/MiroFish)
+| モード | 追加されるエージェント | レポートの章立て |
+|---|---|---|
+| 広報（記者向け） | 全国紙（経済部・生活面）、通信社、業界専門紙、経済誌、ビジネス系Web、トレンド系Web、テレビ（情報番組・報道）、地方紙、ライフスタイル誌、ニュースポータル、調査報道、フリーランス、一般読者の15人 | 1. 媒体種別ごとの掲載可能性（高・中・低）<br>2. 記者が選んだ切り口と見出し案<br>3. 記者の疑問と不足している情報<br>4. ネガティブに書かれるリスクと想定問答<br>5. リリースの改善提案 |
+| マーケティング（消費者向け） | 年代・価値観別の消費者9層、既存ファン、競合ユーザー、批判的なSNSユーザー、マイクロインフルエンサー、小売バイヤー、消費生活の専門家の15人 | 1. ターゲット層ごとの反応<br>2. 刺さった訴求・刺さらなかった訴求<br>3. 拡散の起点と広がり方<br>4. 炎上・誤解のリスクと対策<br>5. 施策の改善提案 |
+| 汎用 | 追加なし（本体と同じ動き） | 本体と同じ |
 
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white)](http://discord.gg/ePf5aPaHnA)
-[![X](https://img.shields.io/badge/X-Follow-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/mirofish_ai)
-[![Instagram](https://img.shields.io/badge/Instagram-Follow-E4405F?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/mirofish_ai/)
+人数は3段階から選べます。
 
-[English](./README.md) | [中文文档](./README-ZH.md)
+- 少なめ：主要な6人だけ。試運転や、API費用を抑えたいとき向けです。
+- 標準：15人です。
+- 多め：30人です。同じ属性で、性格や立場の違う別人を1人ずつ足します。
 
-</div>
+資料に出てくる発表企業などのエージェントも、これまでどおり作られます。発表企業がリリースを公開し、記者がそれに反応する流れでシミュレーションが進みます。
 
-## ⚡ Overview
+モードを選ぶと、シミュレーションプロンプト欄にひな形の文章が入ります。そのまま使っても、書き換えてもかまいません。
 
-**MiroFish** is a next-generation AI prediction engine powered by multi-agent technology. By extracting seed information from the real world (such as breaking news, policy drafts, or financial signals), it automatically constructs a high-fidelity parallel digital world. Within this space, thousands of intelligent agents with independent personalities, long-term memory, and behavioral logic freely interact and undergo social evolution. You can inject variables dynamically from a "God's-eye view" to precisely deduce future trajectories — **rehearse the future in a digital sandbox, and win decisions after countless simulations**.
+ほかの変更点：
 
-> You only need to: Upload seed materials (data analysis reports or interesting novel stories) and describe your prediction requirements in natural language</br>
-> MiroFish will return: A detailed prediction report and a deeply interactive high-fidelity digital world
+- 画面とレポートを日本語にしました。初期表示も日本語です。右上の切り替えで、ほかの言語にも変えられます。
+- 記者や消費者のペルソナに、実在の媒体名や個人名は使っていません。媒体の種類と担当分野で定義しています。
 
-### Our Vision
+## 使い方
 
-MiroFish is dedicated to creating a swarm intelligence mirror that maps reality. By capturing the collective emergence triggered by individual interactions, we break through the limitations of traditional prediction:
-
-- **At the Macro Level**: We are a rehearsal laboratory for decision-makers, allowing policies and public relations to be tested at zero risk
-- **At the Micro Level**: We are a creative sandbox for individual users — whether deducing novel endings or exploring imaginative scenarios, everything can be fun, playful, and accessible
-
-From serious predictions to playful simulations, we let every "what if" see its outcome, making it possible to predict anything.
-
-## 🌐 Live Demo
-
-Welcome to visit our online demo environment and experience a prediction simulation on trending public opinion events we've prepared for you: [mirofish-live-demo](https://666ghj.github.io/mirofish-demo/)
-
-## 📸 Screenshots
-
-<div align="center">
-<table>
-<tr>
-<td><img src="./static/image/Screenshot/运行截图1.png" alt="Screenshot 1" width="100%"/></td>
-<td><img src="./static/image/Screenshot/运行截图2.png" alt="Screenshot 2" width="100%"/></td>
-</tr>
-<tr>
-<td><img src="./static/image/Screenshot/运行截图3.png" alt="Screenshot 3" width="100%"/></td>
-<td><img src="./static/image/Screenshot/运行截图4.png" alt="Screenshot 4" width="100%"/></td>
-</tr>
-<tr>
-<td><img src="./static/image/Screenshot/运行截图5.png" alt="Screenshot 5" width="100%"/></td>
-<td><img src="./static/image/Screenshot/运行截图6.png" alt="Screenshot 6" width="100%"/></td>
-</tr>
-</table>
-</div>
-
-## 🎬 Demo Videos
-
-### 1. Wuhan University Public Opinion Simulation + MiroFish Project Introduction
-
-<div align="center">
-<a href="https://www.bilibili.com/video/BV1VYBsBHEMY/" target="_blank"><img src="./static/image/武大模拟演示封面.png" alt="MiroFish Demo Video" width="75%"/></a>
-
-Click the image to watch the complete demo video for prediction using BettaFish-generated "Wuhan University Public Opinion Report"
-</div>
-
-### 2. Dream of the Red Chamber Lost Ending Simulation
-
-<div align="center">
-<a href="https://www.bilibili.com/video/BV1cPk3BBExq" target="_blank"><img src="./static/image/红楼梦模拟推演封面.jpg" alt="MiroFish Demo Video" width="75%"/></a>
-
-Click the image to watch MiroFish's deep prediction of the lost ending based on hundreds of thousands of words from the first 80 chapters of "Dream of the Red Chamber"
-</div>
-
-> **Financial Prediction**, **Political News Prediction** and more examples coming soon...
-
-## 🔄 Workflow
-
-1. **Graph Building**: Seed extraction & Individual/collective memory injection & GraphRAG construction
-2. **Environment Setup**: Entity relationship extraction & Persona generation & Agent configuration injection
-3. **Simulation**: Dual-platform parallel simulation & Auto-parse prediction requirements & Dynamic temporal memory updates
-4. **Report Generation**: ReportAgent with rich toolset for deep interaction with post-simulation environment
-5. **Deep Interaction**: Chat with any agent in the simulated world & Interact with ReportAgent
-
-## 🚀 Quick Start
-
-### Option 1: Source Code Deployment (Recommended)
-
-#### Prerequisites
-
-| Tool | Version | Description | Check Installation |
-|------|---------|-------------|-------------------|
-| **Node.js** | 18+ | Frontend runtime, includes npm | `node -v` |
-| **Python** | ≥3.11, ≤3.12 | Backend runtime | `python --version` |
-| **uv** | Latest | Python package manager | `uv --version` |
-
-#### 1. Configure Environment Variables
+必要なもの：Node.js 18以上、Python 3.11〜3.12、[uv](https://docs.astral.sh/uv/)、OpenAI互換のLLMのAPIキー、[Zep Cloud](https://app.getzep.com/) のAPIキー（無料枠あり）
 
 ```bash
-# Copy the example configuration file
-cp .env.example .env
-
-# Edit the .env file and fill in the required API keys
+cd mirofish-pr
+cp .env.example .env    # LLM_API_KEY / LLM_BASE_URL / LLM_MODEL_NAME / ZEP_API_KEY を記入
+npm run setup:all       # 依存関係のインストール
+npm run dev             # http://localhost:3000 で起動
 ```
 
-**Required Environment Variables:**
+Dockerで動かす場合は `docker compose up -d` を使います。
 
-```env
-# LLM API Configuration (supports any LLM API with OpenAI SDK format)
-# Recommended: Alibaba Qwen-plus model via Bailian Platform: https://bailian.console.aliyun.com/
-# High consumption, try simulations with fewer than 40 rounds first
-LLM_API_KEY=your_api_key
-LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
-LLM_MODEL_NAME=qwen-plus
+1. プレスリリースや企画書（PDF・MD・TXT）をアップロードします。
+2. 「想定するオーディエンス」で「広報（記者向け）」か「マーケティング（消費者向け）」を選びます。
+3. 必要に応じてプロンプトを直して、「エンジン起動」を押します。
+4. グラフ構築、環境設定、シミュレーション、レポートの順に進みます。レポートができたら、個々の記者や消費者のエージェントに直接質問することもできます。
 
-# Zep Cloud Configuration
-# Free monthly quota is sufficient for simple usage: https://app.getzep.com/
-ZEP_API_KEY=your_zep_api_key
-```
+### 費用の目安と注意
 
-#### 2. Install Dependencies
+- LLMの呼び出し回数が多いので、まず「少なめ」で、ラウンド数40未満から試してください（本体のREADMEも同じ推奨です）。
+- 結果はシミュレーションです。実際の掲載や売上を保証するものではありません。リリースの弱点を事前に見つける、切り口を比べる、といった使い方を想定しています。
+- 社外秘の資料は、LLMとZep Cloudの外部サービスに送られます。社内規程で使ってよいか、先に確認してください。
 
-```bash
-# One-click installation of all dependencies (root + frontend + backend)
-npm run setup:all
-```
+## 改造した箇所
 
-Or install step by step:
+| ファイル | 内容 |
+|---|---|
+| `backend/app/services/audience_presets.py` | 新規。記者・消費者のペルソナ定義、モード別のシミュレーション指示とレポート構成 |
+| `backend/app/services/simulation_manager.py` | 準備段階で、プリセットのペルソナを合成エンティティとして追加 |
+| `backend/app/services/report_agent.py` | モード別のレポート構成を、大枠と各章の生成プロンプトに追加 |
+| `backend/app/services/oasis_profile_generator.py` | Consumer・Influencer・IndustryInsider を個人として扱う |
+| `backend/app/api/graph.py` / `simulation.py` / `report.py`、`models/project.py` | `audience_mode` と `audience_size` をプロジェクトに保存して受け渡す |
+| `backend/app/utils/locale.py`、`frontend/src/i18n/index.js` | 既定の言語を日本語に変更 |
+| `frontend/src/views/Home.vue` ほか | オーディエンス選択の画面 |
+| `locales/ja.json`、`locales/languages.json` | 日本語の追加 |
+| `backend/tests/test_audience_presets.py` | 追加部分のテスト |
 
-```bash
-# Install Node dependencies (root + frontend)
-npm run setup
+ペルソナを足したり直したりするときは、`audience_presets.py` の `PR_MEDIA_PERSONAS` と `MARKETING_PERSONAS` を編集します。`core=True` の人物は「少なめ」でも残ります。
 
-# Install Python dependencies (backend, auto-creates virtual environment)
-npm run setup:backend
-```
+## ライセンス
 
-#### 3. Start Services
+元のMiroFishは GNU AGPL-3.0 です（`LICENSE`）。この改造版も同じライセンスに従います。社外の人が使えるサービスとして公開する場合は、改造後のソースコードも公開する義務があります。
 
-```bash
-# Start both frontend and backend (run from project root)
-npm run dev
-```
-
-**Service URLs:**
-- Frontend: `http://localhost:3000`
-- Backend API: `http://localhost:5001`
-
-**Start Individually:**
-
-```bash
-npm run backend   # Start backend only
-npm run frontend  # Start frontend only
-```
-
-### Option 2: Docker Deployment
-
-```bash
-# 1. Configure environment variables (same as source deployment)
-cp .env.example .env
-
-# 2. Pull image and start
-docker compose up -d
-```
-
-Reads `.env` from root directory by default, maps ports `3000 (frontend) / 5001 (backend)`
-
-> Mirror address for faster pulling is provided as comments in `docker-compose.yml`, replace if needed.
-
-## 📬 Join the Conversation
-
-<div align="center">
-<img src="./static/image/QQ群.png" alt="QQ Group" width="60%"/>
-</div>
-
-&nbsp;
-
-The MiroFish team is recruiting full-time/internship positions. If you're interested in multi-agent simulation and LLM applications, feel free to send your resume to: **mirofish@shanda.com**
-
-## 📄 Acknowledgments
-
-**MiroFish has received strategic support and incubation from Shanda Group!**
-
-MiroFish's simulation engine is powered by **[OASIS (Open Agent Social Interaction Simulations)](https://github.com/camel-ai/oasis)**, We sincerely thank the CAMEL-AI team for their open-source contributions!
-
-## 📈 Project Statistics
-
-<a href="https://github.com/666ghj/MiroFish">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="static/image/star-history-dark.svg" />
-   <source media="(prefers-color-scheme: light)" srcset="static/image/star-history-light.svg" />
-   <img alt="666ghj/MiroFish Star History Chart" src="static/image/star-history-light.svg" />
- </picture>
-</a>
+- 元のリポジトリ：https://github.com/666ghj/MiroFish（取り込んだコミット：`7657031`）
+- 元のREADME：`README.upstream.md`、`README-ZH.md`
+- 公式サイトは mirofish.ai です。

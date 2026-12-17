@@ -69,13 +69,46 @@
     "promptPlaceholder": "// Describe your simulation or prediction requirement in natural language",
     "engineBadge": "Engine: MiroFish-V1.0",
     "startEngine": "Start Engine",
-    "initializing": "Initializing..."
+    "initializing": "Initializing...",
+    "audience": {
+      "label": "Target audience",
+      "meta": "Whose reaction to test",
+      "sizeLabel": "Size",
+      "sizes": {
+        "small": "Small (trial run, lower cost)",
+        "standard": "Standard",
+        "large": "Large (adds a second person per profile)"
+      },
+      "modes": {
+        "pr_media": {
+          "title": "PR (journalists)",
+          "desc": "Journalist agents from national papers, wire services, trade press, web media and TV read your press release so you can test coverage potential.",
+          "template": "When this press release goes out to the media, how will journalists and editors at national papers, wire services, trade press, business magazines, web media, TV and regional papers react? Predict whether they cover it, which angle and headline they choose, what extra information they ask for, and where the risk of negative coverage lies."
+        },
+        "marketing": {
+          "title": "Marketing (consumers)",
+          "desc": "Consumer segments, influencers, retail buyers and experts react to your campaign so you can test appeal and backlash risk.",
+          "template": "When this product or campaign launches, how will consumers of different ages and values, influencers, retail buyers and experts react? Predict which segments it resonates with, which messages land, where buzz spreads from, and where the risk of backlash or misunderstanding lies."
+        },
+        "general": {
+          "title": "General (original MiroFish)",
+          "desc": "Simulate only the people and organizations that appear in the uploaded material.",
+          "template": ""
+        }
+      }
+    }
   },
   "main": {
     "layoutGraph": "Graph",
     "layoutSplit": "Split",
     "layoutWorkbench": "Workbench",
-    "stepNames": ["Graph Build", "Env Setup", "Run Simulation", "Report Generation", "Deep Interaction"]
+    "stepNames": [
+      "Graph Build",
+      "Env Setup",
+      "Run Simulation",
+      "Report Generation",
+      "Deep Interaction"
+    ]
   },
   "step1": {
     "ontologyGeneration": "Ontology Generation",
