@@ -1,0 +1,8 @@
+# 個人用の AI エージェント設定（チームの決まりは AGENTS.md に書く）
+CLAUDE.local.md
+.claude/settings.local.json
+
+# 認証情報
+.env
+.env.*
+secrets/
